@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 32px 0;
+            gap: 32px;
+        }
+
+        .phone-screenshot {
+            background-image: url('https://static.cdninstagram.com/images/instagram/xig/homepage/phones/home-phones.png?__makehaste_cache_breaker=HOgRclNoosk');
+            background-size: 468.32px 634.15px;
+            background-position: -46px 0;
+            height: 634.15px;
+            width: 380.32px;
+            margin: 0 0 12px -16px;
+            position: relative;
+        }
+
+        .login-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 350px;
+            margin-top: 12px;
+        }
+
+        .login-box {
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 1px;
+            padding: 10px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .instagram-logo {
+            margin: 36px 0 12px;
+            background-image: url('https://static.cdninstagram.com/rsrc.php/v3/yM/r/8n91YnfPq0s.png');
+            background-position: 0px -52px;
+            background-size: 176px 264px;
+            width: 175px;
+            height: 51px;
+            background-repeat: no-repeat;
+            display: inline-block;
+        }
+
+        .login-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 0 40px;
+            margin-top: 24px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 9px 0 7px 8px;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #262626;
+            outline: none;
+            transition: border-color 0.2s;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .input-field:focus {
+            border-color: #a8a8a8;
+        }
+
+        .input-field::placeholder {
+            color: #8e8e8e;
+            font-size: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 7px 16px;
+            background-color: #4cb5f9;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 16px 0 8px;
+            transition: background-color 0.2s;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            opacity: 0.7;
+        }
+
+        .login-btn.active {
+            background-color: #0095f6;
+            opacity: 1;
+        }
+
+        .login-btn.active:hover {
+            background-color: #1877f2;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 0 40px;
+            margin: 10px 0 16px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background-color: #dbdbdb;
+        }
+
+        .divider-text {
+            margin: 0 18px;
+            color: #8e8e8e;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .facebook-login-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #385185;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            margin: 8px 40px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .facebook-icon {
+            background-image: url('https://static.cdninstagram.com/rsrc.php/v3/yV/r/6JqvJ6H_bFT.png');
+            background-repeat: no-repeat;
+            background-position: -414px -259px;
+            height: 16px;
+            width: 16px;
+            display: inline-block;
+        }
+
+        .forgot-password {
+            color: #00376b;
+            font-size: 12px;
+            text-decoration: none;
+            margin: 16px 0 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .signup-box {
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 1px;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 14px;
+            margin: 0 0 10px;
+        }
+
+        .signup-box span {
+            color: #262626;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .signup-link {
+            color: #0095f6;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .app-download {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .app-download p {
+            color: #262626;
+            font-size: 14px;
+            margin-bottom: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .app-btn {
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .app-btn img {
+            height: 40px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px 0 52px;
+            font-size: 12px;
+            color: #8e8e8e;
+            background-color: #fafafa;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .footer-links a {
+            color: #737373;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-copyright {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            color: #737373;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .language-select {
+            border: none;
+            color: #737373;
+            background: none;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #262626;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: none;
+        }
+
+        @media (max-width: 875px) {
+            .phone-screenshot {
+                display: none;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .login-box,
+            .signup-box {
+                background-color: transparent;
+                border: none;
+            }
+            
+            .login-form {
+                padding: 0 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Phone Screenshot -->
+        <div class="phone-screenshot"></div>
+
+        <!-- Login Section -->
+        <div class="login-section">
+            <div class="login-box">
+                <!-- Instagram Logo -->
+                <i class="instagram-logo" role="img" aria-label="Instagram"></i>
+
+                <!-- Login Form -->
+                <form class="login-form" id="loginForm">
+                    <div class="input-wrapper">
+                        <input type="text" class="input-field" placeholder="Phone number, username, or email" id="username" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="password" class="input-field" placeholder="Password" id="password" required>
+                        <button type="button" class="show-password" id="showPassword">Show</button>
+                    </div>
+                    <button type="submit" class="login-btn" id="loginBtn">Log in</button>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text">OR</div>
+                    <div class="divider-line"></div>
+                </div>
+
+                <!-- Facebook Login -->
+                <button class="facebook-login-btn">
+                    <span class="facebook-icon"></span>
+                    Log in with Facebook
+                </button>
+
+                <!-- Forgot Password -->
+                <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+
+            <!-- Sign Up Box -->
+            <div class="signup-box">
+                <span>Don't have an account? </span>
+                <a href="#" class="signup-link">Sign up</a>
+            </div>
+
+            <!-- App Download -->
+            <div class="app-download">
+                <p>Get the app.</p>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <img src="https://static.cdninstagram.com/rsrc.php/v3/yz/r/c5Rp7Ym-Klz.png" 
+                             alt="Download on the App Store">
+                    </a>
+                    <a href="#" class="app-btn">
+                        <img src="https://static.cdninstagram.com/rsrc.php/v3/yu/r/EHY6QnZYdNX.png" 
+                             alt="Get it on Google Play">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">Meta</a>
+            <a href="#">About</a>
+            <a href="#">Blog</a>
+            <a href="#">Jobs</a>
+            <a href="#">Help</a>
+            <a href="#">API</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Locations</a>
+            <a href="#">Instagram Lite</a>
+            <a href="#">Threads</a>
+            <a href="#">Contact Uploading & Non-Users</a>
+            <a href="#">Meta Verified</a>
+        </div>
+        <div class="footer-copyright">
+            <select class="language-select">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+            </select>
+            <span>© 2024 Instagram from Meta</span>
+        </div>
+    </footer>
+
+    <script>
+        // Enable login button when form fields are filled
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const showPasswordBtn = document.getElementById('showPassword');
+        const loginForm = document.getElementById('loginForm');
+
+        function toggleLoginButton() {
+            if (usernameInput.value.length > 0 && passwordInput.value.length >= 1) {
+                loginBtn.classList.add('active');
+                loginBtn.disabled = false;
+            } else {
+                loginBtn.classList.remove('active');
+                loginBtn.disabled = true;
+            }
+        }
+
+        // Toggle password visibility
+        passwordInput.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                showPasswordBtn.style.display = 'block';
+            } else {
+                showPasswordBtn.style.display = 'none';
+            }
+            toggleLoginButton();
+        });
+
+        usernameInput.addEventListener('input', toggleLoginButton);
+
+        showPasswordBtn.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? 'Show' : 'Hide';
+        });
+
+        // Handle form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (usernameInput.value && passwordInput.value) {
+                console.log('Login attempt with:', usernameInput.value);
+                // This is a clone - no actual login
+                alert('This is a demo clone. No actual login is processed.');
+            }
+        });
+
+        // Initially disable button
+        loginBtn.disabled = true;
+    </script>
+</body>
+</html>
